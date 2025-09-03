@@ -44,3 +44,4 @@ ENV/
 venv/
 .cache/
 
+.env
