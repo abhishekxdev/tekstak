@@ -2,29 +2,45 @@ package com.organicproduct.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import com.organicproduct.exception.InvalidProductException;
 import com.organicproduct.model.Product;
+import com.organicproduct.service.IProductService;
+
+import jakarta.validation.Valid;
 
 @RestController
+@RequestMapping("/api/products")
 public class ProductController {
 	
+	@Autowired
+	private IProductService productService;
 	
-	public Product addProduct(Product product) throws InvalidProductException
-	{
-		return null;
+	@PostMapping("/add")
+	public ResponseEntity<Product> addProduct(@Valid @RequestBody Product product) throws InvalidProductException {
+		Product savedProduct = productService.addProduct(product);
+		return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
 	}
 	
-	public Product updateProductQuantity(String productId, int quantity) throws InvalidProductException {
-		
-		return null;
+	@PutMapping("/updateProductQuantity/{productId}")
+	public ResponseEntity<Product> updateProductQuantity(@PathVariable String productId, @RequestParam int quantity) throws InvalidProductException {
+		Product updatedProduct = productService.updateProductQuantity(productId, quantity);
+		return new ResponseEntity<>(updatedProduct, HttpStatus.OK);
+	}
 	
+	@GetMapping("/viewOrganicProduct/{productType}")
+	public ResponseEntity<List<Product>> viewOrganicProduct(@PathVariable String productType) {
+		List<Product> products = productService.viewOrganicProduct(productType);
+		return new ResponseEntity<>(products, HttpStatus.OK);
 	}
-	public List<Product> viewOrganicProduct( String productType) {
-		return null;
-	}
-	public List<Product> viewAllProduct() {
-		return null;
+	
+	@GetMapping("/viewAll")
+	public ResponseEntity<List<Product>> viewAllProduct() {
+		List<Product> products = productService.viewAllProduct();
+		return new ResponseEntity<>(products, HttpStatus.OK);
 	}
 }

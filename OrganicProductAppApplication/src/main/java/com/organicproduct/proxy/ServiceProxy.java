@@ -1,6 +1,11 @@
 package com.organicproduct.proxy;
 
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@FeignClient(name = "ProductGreeting")
 public interface ServiceProxy {
 	
-	   public String greeting();
+	@GetMapping("/welcome")
+	public String greeting();
 }
